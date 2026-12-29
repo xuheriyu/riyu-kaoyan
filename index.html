@@ -321,6 +321,50 @@ select:disabled{opacity:.55}
   body.scoped .ctab{min-width:0}
   body.scoped .dir-group{padding:8px 12px}
 }
+/* 同一行对应同一所院校，新增和取消同时用文字和底色标记。 */
+.ctabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ctab.ty{border-top-color:#42689d}
+.ctab.ty[aria-pressed=true]{border-top-color:#8fbaf5}
+.ctab.tc{border-top-color:#c1403d}
+.ctab.tc[aria-pressed=true]{border-top-color:#ff9086}
+.comparing .hints,.comparing .row.expanded+.hints{display:none!important}
+.comparing select:disabled,.comparing input:disabled{background:#f3f5f9;color:var(--muted)}
+.yoy{margin:14px 0 24px;background:white;border:1px solid var(--line);border-radius:14px}
+.yoy h2{margin:0;font-size:20px;color:#1f2a44}
+.yoy-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px 20px 0}
+.yoy-key{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.yoy-key span{padding:4px 10px;border-radius:6px;color:#48546a;background:#f1f4f8}
+.yoy p{margin:8px 20px 14px;color:var(--muted);font-size:13px;line-height:1.6}
+.yoy .dir-tools{justify-content:space-between}
+.yoy-table{min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:15px}
+.yoy-table thead th{position:sticky;top:0;z-index:1;font-size:16px;text-align:center;padding:11px;color:#164c37;background:#d7efdf}
+.yoy-table thead th+th{background:#ffe5d1;color:#743f1e}
+.yoy-table th small{font-size:14px;font-weight:500;margin-left:10px}
+.yoy-table tbody th{padding:6px 20px;color:#4b5b76;font-size:13px;letter-spacing:.05em;background:#f5f7fb}
+.yoy-table td{padding:0;vertical-align:middle}
+.yoy-table td+td,.yoy-table th+th{border-left:1px solid var(--line)}
+.yoy-table tbody:last-child tr:last-child td{border-bottom:0}
+.yoy-table tbody:last-child tr:last-child td:first-child{border-bottom-left-radius:14px}
+.yoy-table tbody:last-child tr:last-child td:last-child{border-bottom-right-radius:14px}
+.yoy-school{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:9px 20px;color:inherit;overflow-wrap:anywhere}
+.yoy-school:hover,.yoy-school:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.yoy-school small{font-size:13px;font-variant-numeric:tabular-nums;opacity:.85;margin-right:10px}
+.yoy-school b{flex:none;margin-left:auto;border:1px solid currentColor;padding:0 5px;border-radius:5px;font-size:12px}
+.yoy .y-add{color:#09673b;background:#e6f7ec;font-weight:700}
+.yoy .y-cut{color:#b32726;background:#ffedeb;font-weight:700}
+.yoy-table .y-none{color:#8190a5;text-align:center}
+.yoy .empty{border:0;padding:26px 12px}
+@media(max-width:760px){
+  .ctabs{gap:5px}.ctab,body.scoped .ctab{min-width:0;align-items:center;text-align:center;padding:8px 1px}
+  .ctab .ct-d{display:none}.ctab .ct-t{font-size:clamp(13px,3.7vw,15px)}.ctab .ct-n,body.scoped .ctab .ct-n{font-size:11px}
+  .ctab .ct-n .major-total{display:none}
+  .yoy-head{padding:12px 12px 0;gap:8px}.yoy h2{font-size:17px}.yoy-key{font-size:12px;gap:6px}.yoy-key span{padding:3px 6px}
+  .yoy p{font-size:12px;margin:7px 12px 10px}.yoy .dir-tools select{max-width:54%;font-size:13px}.yoy .dir-tools label{font-size:13px}
+  .yoy-table{font-size:13px}.yoy-table thead th{font-size:14px;padding:9px 2px}.yoy-table th small{font-size:12px;margin-left:5px}
+  .yoy-table tbody th{padding:5px 9px;font-size:12px}.yoy-school{padding:7px 8px;gap:3px;line-height:1.45;display:block;position:relative}
+  .yoy-school small{display:block;font-size:11px;margin:0}.yoy-school b{position:absolute;right:7px;top:6px;font-size:10px;padding:0 3px}
+}
+
 </style>
 </head>
 <body>
@@ -363,8 +407,9 @@ select:disabled{opacity:.55}
   <section class="notice ncont" id="notice" hidden aria-label="公告"></section>
   <div class="ctabs" id="ctabs" role="group" aria-label="和去年（2026 届）对比">
     <button type="button" class="ctab ta" id="tAll" data-t="all" aria-pressed="true"><span class="ct-t">全部可考</span><span class="ct-d">2027 可用日语报考</span><span class="ct-n" id="tAllN"></span></button>
-    <button type="button" class="ctab tn" id="tNew" data-t="new" aria-pressed="false"><span class="ct-t">今年新增</span><span class="ct-d">去年不能考、今年能考</span><span class="ct-n" id="tNewN"></span></button>
-    <button type="button" class="ctab tc" id="tCut" data-t="cancel" aria-pressed="false"><span class="ct-t">今年取消</span><span class="ct-d">去年能考、今年不能考</span><span class="ct-n" id="tCutN"></span></button>
+    <button type="button" class="ctab ty" id="tCompare" data-t="compare" aria-pressed="false"><span class="ct-t">院校对比</span><span class="ct-d">按院校逐行对照</span><span class="ct-n" id="tCompareN">2027 / 2026</span></button>
+    <button type="button" class="ctab tn" id="tNew" data-t="new" aria-pressed="false"><span class="ct-t">新增专业</span><span class="ct-d">该校今年新增可考的专业</span><span class="ct-n" id="tNewN"></span></button>
+    <button type="button" class="ctab tc" id="tCut" data-t="cancel" aria-pressed="false"><span class="ct-t">取消专业</span><span class="ct-d">该校去年可考、今年未收录</span><span class="ct-n" id="tCutN"></span></button>
   </div>
   <p class="summary" id="summary" aria-live="polite"></p>
   <div id="sortHome">
@@ -372,6 +417,19 @@ select:disabled{opacity:.55}
   </div>
   <nav id="regionNav" aria-label="按地区筛选"><ul class="regions" id="regions"></ul></nav>
   <div id="results" tabindex="-1">
+    <section class="yoy" id="yoy" aria-labelledby="yoyTitle" hidden>
+      <div class="yoy-head" aria-live="polite">
+        <h2 id="yoyTitle"></h2>
+        <div class="yoy-key" id="yoyKey"></div>
+      </div>
+      <p id="yoyNote">在当前筛选范围内，绿色为 2027 年新增，红色为 2026 年可考、2027 年未收录。部分专业有变动、两年仍有可考专业的院校不标色。<span id="yoyLimits"></span></p>
+      <div class="dir-tools">
+        <select id="yoyRegion" aria-label="对比地区"></select>
+        <label><input type="checkbox" id="changesOnly">只看变化 <span id="yoyChanges"></span></label>
+      </div>
+      <div id="yoyList"></div>
+    </section>
+
     <section id="directory" class="directory" aria-labelledby="dirTitle" hidden>
       <div class="dir-head" aria-live="polite" aria-atomic="true">
         <h2 id="dirTitle"></h2>
@@ -467,9 +525,11 @@ select:disabled{opacity:.55}
   for (const s of NOW.values()) { const n = majorsOf(s.recs.filter(isNew)).length; if (n) newCnt.set(s.key, n); }
   for (const s of WAS.values()) cutCnt.set(s.key, majorsOf(s.recs).length);
 
-  // 三个分类：全部可考 / 今年新增 / 今年取消
+  const cutRecords = new Set(cRecs);
+  // 对比使用两年并集，保留只在去年有可考专业的院校。
   const TABS = {
     all: { list: recs, test: () => true, name: '全部可考', id: 'tAll' },
+    compare: { list: recs.concat(cRecs), test: () => true, name: '院校对比', id: 'tCompare' },
     new: { list: recs, test: isNew, name: '今年新增', id: 'tNew' },
     cancel: { list: cRecs, test: () => true, name: '今年取消', id: 'tCut' }
   };
@@ -532,10 +592,10 @@ select:disabled{opacity:.55}
     return NS[k].includes(term) || aliases.get(term) === schools.get(k).code;
   }
   function buildQuery() {
-    const terms = tokens(qEl.value);
-    const cols = FIELDS[fieldEl.value] || FIELDS.all;
-    const modeIdx = modeEl.value ? S.indexOf(modeEl.value) : -1;
-    const examIdx = examEl.value ? S.indexOf(examEl.value) : -1;
+    const terms = qEl.disabled ? [] : tokens(qEl.value);
+    const cols = tab === 'compare' && fieldEl.value === 'all' ? [0, 3] : FIELDS[fieldEl.value] || FIELDS.all;
+    const modeIdx = !modeEl.disabled && modeEl.value ? S.indexOf(modeEl.value) : -1;
+    const examIdx = !examEl.disabled && examEl.value ? S.indexOf(examEl.value) : -1;
     const sTerms = tokens(schEl.value);
     const catV = catEl.value, disV = disEl.value, majV = majEl.value;
     filtered = terms.length > 0 || sTerms.length > 0 || modeIdx >= 0 || examIdx >= 0 || !!catV || !!disV;
@@ -569,7 +629,8 @@ select:disabled{opacity:.55}
     if (catEl.value) p.set('k', catEl.value);
     if (disEl.value) p.set('d', disEl.value);
     if (majEl.value) p.set('z', majEl.value);
-    if (catEl.value && $('showMajors').checked) p.set('view', 'majors');
+    if (tab === 'compare' && $('changesOnly').checked) p.set('changes', '1');
+    if (tab !== 'compare' && catEl.value && $('showMajors').checked) p.set('view', 'majors');
     if (rSort !== 'code') p.set('o', rSort);
     if (tab !== 'all') p.set('c', tab);
     if (regionSel !== null) p.set('r', regionMap.get(regionSel).name);
@@ -617,7 +678,7 @@ select:disabled{opacity:.55}
   // 未命中时只给出全校参考信息，不把别的门类混入当前结果或统计。
   function schoolHint() {
     const explicit = tokens(schEl.value);
-    const terms = explicit.length ? explicit : tokens(qEl.value);
+    const terms = explicit.length ? explicit : qEl.disabled ? [] : tokens(qEl.value);
     if (!terms.length) return '';
     const candidates = [...NOW.values()].filter(s => terms.every(t => matchSchool(s.key, t, !explicit.length)));
     const school = candidates.find(s => terms.length === 1 && norm(s.name) === terms[0]) ||
@@ -633,19 +694,86 @@ select:disabled{opacity:.55}
       '<button type="button" class="btn" data-school-only="' + school.key + '">只保留院校，查看全部可考专业</button></div>';
   }
 
+  // 2026 年院校专业 = 2027 年未标新增的院校专业 + 2026 年取消记录。
+  // 两年先各自按查询范围去重，再按院校比较，不用专业变更数量代替院校变更。
+  function compareSchools(groups, bySchool) {
+    const result = { added: 0, cut: 0, kept: 0, groups: [] };
+    for (const {g, ss} of groups) {
+      const rows = [];
+      for (const s of ss) {
+        const records = bySchool.get(s.key);
+        const now = records.some(r => !cutRecords.has(r));
+        const before = records.some(r => cutRecords.has(r) || !isNew(r));
+        if (now && before) result.kept++;
+        else if (now) result.added++;
+        else result.cut++;
+        rows.push({s, now, before});
+      }
+      result.groups.push({g, rows});
+    }
+    return result;
+  }
+
+  function renderComparison(groups, bySchool, regCount) {
+    const data = compareSchools(groups, bySchool);
+    const {added, cut, kept} = data, changes = added + cut;
+    const scope = majEl.value ? majName(majEl.value) : disEl.value ? disName(disEl.value) : CATN[catEl.value] || '全部门类';
+    const place = regionSel === null ? '' : regionMap.get(regionSel).name + ' · ';
+    $('yoyTitle').textContent = place + scope + ' · 可考院校对比';
+    $('yoyKey').innerHTML = `<span class="y-add">新增 ${added} 所</span><span class="y-cut">取消 ${cut} 所</span><span>两年均可考 ${kept} 所</span>`;
+    $('yoyChanges').textContent = `（${changes} 所）`;
+    const select = $('yoyRegion');
+    select.replaceChildren(new Option('全部地区', ''));
+    for (const g of regions) if (regCount.has(g.key)) select.add(new Option(g.name, g.key));
+    select.value = regionSel === null ? '' : String(regionSel);
+    const changed = $('changesOnly').checked;
+    function cell(s, present, other, isNow) {
+      if (!present) return '<td class="y-none" aria-label="该年未收录">—</td>';
+      const cls = other ? '' : isNow ? 'y-add' : 'y-cut';
+      const tag = other ? '' : `<b>${isNow ? '新增' : '取消'}</b>`;
+      return `<td class="${cls}"><button type="button" class="yoy-school" data-k="${s.key}" aria-haspopup="dialog"><span><small>${esc(s.code)}</small>${esc(s.name)}</span>${tag}</button></td>`;
+    }
+    const body = data.groups.map(({g, rows}) => {
+      const visible = changed ? rows.filter(r => r.now !== r.before) : rows;
+      if (!visible.length) return '';
+      return `<tbody><tr><th colspan="2" scope="rowgroup">${esc(g.name)}</th></tr>` + visible.map(({s, now, before}) =>
+        `<tr>${cell(s, now, before, true)}${cell(s, before, now, false)}</tr>`).join('') + '</tbody>';
+    }).join('');
+    const heads = `<thead><tr><th scope="col">2027 年<small>${kept + added} 所</small></th><th scope="col">2026 年<small>${kept + cut} 所</small></th></tr></thead>`;
+    const empty = !groups.length ? schoolHint() || '两年均未找到符合条件的院校，请调整筛选条件。' : '当前范围内两年的可考院校相同。取消勾选“只看变化”即可查看全部院校。';
+    $('yoyList').innerHTML = `<table class="yoy-table" aria-labelledby="yoyTitle">${heads}${body}</table>` + (body ? '' : `<div class="empty">${empty}</div>`);
+  }
+
+  // 历史库只保留院校专业变化，不能据此推断去年的研究方向、考试科目等信息。
+  function setCompareFilters(active) {
+    const unsupported = !['all', 'major'].includes(fieldEl.value);
+    modeEl.disabled = examEl.disabled = active;
+    qEl.disabled = active && unsupported;
+    for (const opt of fieldEl.options) opt.disabled = active && !['all','major'].includes(opt.value);
+    fieldEl.options[0].textContent = active ? '综合（院校、专业）' : '综合（院校、专业、方向、业务课）';
+    qEl.placeholder = qEl.disabled ? '请切换至综合或专业查询' : active ? '输入学校、专业名称或代码' : '例如：桂林电子科技大学、050211、数学二';
+    $('yoyLimits').textContent = modeEl.value || examEl.value || unsupported
+      ? ' 对比时暂停方向、业务课、学习方式和考试方式筛选。' : '';
+  }
+
   function run() {
+    const comparing = tab === 'compare';
+    document.body.classList.toggle('comparing', comparing);
+    setCompareFilters(comparing);
     buildQuery();
     // 分类按钮上的数量（随当前查询条件变化）
     const counts = {};
     for (const t in TABS) {
+      if (t === 'compare') { $('tCompare').setAttribute('aria-pressed', String(comparing)); continue; }
       const T = TABS[t], sc = new Set(), mk = new Set();
       for (const r of T.list) if (T.test(r) && pred(r)) { sc.add(r[0]); mk.add(r[0] + '|' + r[3]); }
       counts[t] = { s: sc.size, m: mk.size };
       const b = $(T.id);
       b.setAttribute('aria-pressed', String(t === tab));
-      $(T.id + 'N').textContent = catEl.value ? `${sc.size} 所院校` : `${sc.size} 所院校 · ${mk.size} 个专业`;
+      $(T.id + 'N').innerHTML = `${sc.size} 所院校` + (catEl.value ? '' : `<span class="major-total"> · ${mk.size} 个专业</span>`);
     }
 
+    const schoolCount = count => comparing ? '（两年去重 ' + count + ' 所）' : '（' + count + ' 所院校）';
     const T = TABS[tab], bySchool = new Map(), mk = new Set();
     let total = 0;
     for (const r of T.list) {
@@ -668,9 +796,9 @@ select:disabled{opacity:.55}
       const allN = new Set([...dm.values()].flatMap(v => [...v])).size;
       for (const o of disEl.options) {
         const d = o.value;
-        if (!d) { o.textContent = '全部一级学科（' + allN + ' 所院校）'; continue; }
+        if (!d) { o.textContent = '全部一级学科' + schoolCount(allN); continue; }
         const n = dm.has(d) ? dm.get(d).size : 0;
-        o.textContent = d + ' ' + disName(d) + (isPro(d) ? '（专硕）' : '') + '（' + n + ' 所院校）';
+        o.textContent = d + ' ' + disName(d) + (isPro(d) ? '（专硕）' : '') + schoolCount(n);
       }
     }
 
@@ -684,8 +812,8 @@ select:disabled{opacity:.55}
       }
       for (const o of majEl.options) {
         const c = o.value;
-        if (!c) { o.textContent = '全部专业（' + allS.size + ' 所院校）'; continue; }
-        o.textContent = c + ' ' + majName(c) + '（' + (zm.has(c) ? zm.get(c).size : 0) + ' 所院校）';
+        if (!c) { o.textContent = '全部专业' + schoolCount(allS.size); continue; }
+        o.textContent = c + ' ' + majName(c) + schoolCount(zm.has(c) ? zm.get(c).size : 0);
       }
     }
     const regCount = new Map();
@@ -697,7 +825,7 @@ select:disabled{opacity:.55}
     }
     if (regionSel !== null && !regCount.has(regionSel)) regionSel = null;
 
-    const rOrder = rSort === 'n'
+    const rOrder = !comparing && rSort === 'n'
       ? [...regions].sort((a, b) => ((regCount.get(b.key) ? regCount.get(b.key).m.size : 0) - (regCount.get(a.key) ? regCount.get(a.key).m.size : 0)) || a.code.localeCompare(b.code))
       : regions;
     document.querySelectorAll('.rbar .rs').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.o === rSort)));
@@ -717,8 +845,20 @@ select:disabled{opacity:.55}
     row.classList.toggle('expanded', showFilters);
     $('moreFilters').textContent = showFilters ? '收起筛选' : (hasExtra ? '更多筛选 · 已选' : '更多筛选');
     $('moreFilters').setAttribute('aria-expanded', String(showFilters));
-    $('directory').hidden = !scoped;
-    $('cards').hidden = $('summary').hidden = $('regionNav').hidden = scoped;
+    $('directory').hidden = !scoped || comparing;
+    $('cards').hidden = $('summary').hidden = $('regionNav').hidden = scoped || comparing;
+    $('sortHome').hidden = comparing;
+    $('yoy').hidden = !comparing;
+    const list = rOrder.filter(g => regCount.has(g.key) && (regionSel === null || regionSel === g.key));
+    const groups = list.map(g => ({g, ss: schoolList.filter(s => s.rKey === g.key && bySchool.has(s.key))}));
+    if (comparing) {
+      $('cards').replaceChildren();
+      $('dirList').replaceChildren();
+      renderComparison(groups, bySchool, regCount);
+      syncHash();
+      return;
+    }
+    $('yoyList').replaceChildren();
     const sortHost = scoped ? $('dirTools') : $('sortHome');
     if (sortBar.parentElement !== sortHost) sortHost.append(sortBar);
     const where0 = regionSel !== null ? `，当前只看 <strong>${esc(regionMap.get(regionSel).name)}</strong>` : '';
@@ -735,10 +875,8 @@ select:disabled{opacity:.55}
           : `共 ${NOW.size} 所院校可用日语报考${where}。输入关键词查询，或按地区浏览，点击院校查看专业详情和与去年的对比。`;
 
     // 结果（按地区分组）
-    const list = rOrder.filter(g => regCount.has(g.key) && (regionSel === null || regionSel === g.key));
-    const alt = Object.keys(TABS).filter(t => t !== tab && counts[t].m)
+    const alt = Object.keys(counts).filter(t => t !== tab && counts[t].m)
       .map(t => `<button type="button" class="btn sw" data-t="${t}">看看${TABS[t].name}（${counts[t].s} 所院校）</button>`).join('');
-    const groups = list.map(g => ({g, ss: schoolList.filter(s => s.rKey === g.key && bySchool.has(s.key))}));
     const hint = groups.length ? '' : schoolHint();
     const empty = `<div class="empty">${hint || (scoped ? '当前条件下没有匹配的院校，请尝试放宽筛选条件。' : tab === 'all' ? '没有找到匹配的院校。可以换个关键词、减少关键词，或把“查询范围”改成“综合”。' : `当前条件下没有${TABS[tab].name}的专业。`)}` +
       `${alt ? `<p class="alt">${alt}</p>` : ''}</div>`;
@@ -876,6 +1014,7 @@ select:disabled{opacity:.55}
   $('moreFilters').addEventListener('click', () => { showFilters = !showFilters; run(); });
   function resetQuery(schoolCode = '') {
     clearTimeout(timer);
+    $('changesOnly').checked = false;
     $('showMajors').checked = false;
     qEl.value = ''; schEl.value = schoolCode; fieldEl.value = 'all'; modeEl.value = ''; examEl.value = ''; catEl.value = ''; fillDis(); regionSel = null; tab = 'all';
     run(); (schoolCode ? schEl : qEl).focus();
@@ -889,7 +1028,8 @@ select:disabled{opacity:.55}
     const b = e.target.closest('.ctab'); if (!b || !TABS[b.dataset.t]) return;
     tab = b.dataset.t; run();
   });
-  $('dirRegion').addEventListener('change', e => {
+  $('changesOnly').addEventListener('change', run);
+  for (const select of [$('dirRegion'), $('yoyRegion')]) select.addEventListener('change', e => {
     regionSel = e.target.value === '' ? null : Number(e.target.value);
     run();
   });
@@ -906,7 +1046,7 @@ select:disabled{opacity:.55}
     if (only) { resetQuery(NOW.get(Number(only.dataset.schoolOnly)).code); return; }
     const sw = e.target.closest('.sw');
     if (sw && TABS[sw.dataset.t]) { tab = sw.dataset.t; run(); $(TABS[tab].id).focus(); return; }
-    const b = e.target.closest('.school, .dir-school'); if (b) openSchool(Number(b.dataset.k));
+    const b = e.target.closest('.school, .dir-school, .yoy-school'); if (b) openSchool(Number(b.dataset.k));
   });
   $('dBody').addEventListener('click', e => {
     const b = e.target.closest('.jump'); if (!b) return;
@@ -929,6 +1069,7 @@ select:disabled{opacity:.55}
   if (p.get('m')) modeEl.value = p.get('m');
   if (p.get('e')) examEl.value = p.get('e');
   if (p.get('k')) { catEl.value = p.get('k'); fillDis(p.get('d') || ''); fillMaj(p.get('z') || ''); }
+  $('changesOnly').checked = p.get('changes') === '1';
   $('showMajors').checked = p.get('view') === 'majors';
   showFilters = !!(p.get('q') || p.get('m') || p.get('e') || p.get('f'));
   if (p.get('o') === 'n') rSort = 'n';
@@ -1004,7 +1145,7 @@ select:disabled{opacity:.55}
     if(dlg&&dlgBody){
       fill(dlgBody,buildNodes(d));
       curVer=hash(JSON.stringify(d));
-      if(d&&d.show!==false&&!document.getElementById("cat").value&&!popupTried&&getSeen()!==curVer&&typeof dlg.showModal==="function"){
+      if(d&&d.show!==false&&!document.getElementById("cat").value&&!document.body.classList.contains("comparing")&&!popupTried&&getSeen()!==curVer&&typeof dlg.showModal==="function"){
         popupTried=true;try{dlg.showModal();}catch(e){}
       }
     }
