@@ -236,6 +236,91 @@ h3.sec.dn{border-left-color:#7a8296}
 .chip[aria-pressed=true] .n{color:#fde3e0}
 
 select:disabled{opacity:.55}
+.field,select{min-width:0;max-width:100%}
+#dis,#maj{max-width:min(320px,100%)}
+.directory{background:white;border:1px solid var(--line);border-radius:14px;margin:16px 0 24px;overflow:hidden}
+.dir-head,.dir-tools,.dir-counts{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.dir-head{padding:18px 20px 8px;justify-content:space-between}
+#dirTitle{margin:0;color:#1f2a44;font-size:20px}
+.dir-counts{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dir-counts b{font-size:20px;color:#1f2a44;margin-right:4px}
+.dir-counts span:first-child b{color:var(--accent)}
+#dirNote{padding:0 20px 12px;margin:0;font-size:13px;color:var(--muted)}
+.dir-tools{background:#f7f8fb;border-block:1px solid var(--line);padding:10px 20px;font-size:14px}
+.dir-tools select{height:36px;padding:0 6px;border-radius:7px}
+.dir-tools label{display:flex;align-items:center;gap:6px}
+.dir-tools input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.dir-tools .rbar{margin:0;flex:1}
+.dir-group{display:grid;grid-template-columns:88px minmax(0,1fr);padding:12px 20px;gap:12px;align-items:baseline}
+.dir-group+.dir-group{border-top:1px solid var(--line)}
+.dir-group h3{margin:0;font-size:15px;color:#263759}
+.dir-group small{font-size:13px;font-weight:400;color:var(--muted);margin-left:6px;white-space:nowrap}
+.dir-schools{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;padding:0;margin:0}
+.dir-school{border:0;padding:3px 0;background:none;color:var(--ink);text-align:left;overflow-wrap:anywhere}
+.dir-school:hover,.dir-school:focus-visible{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.with-majors .dir-schools{display:block}
+.with-majors li{display:grid;grid-template-columns:minmax(150px,22%) 1fr;align-items:baseline;gap:12px}
+.with-majors li+li{margin-top:7px;border-top:1px dashed var(--line);padding-top:7px}
+.with-majors .dir-school{font-weight:600}
+.dir-majors{font-size:14px;line-height:1.85;color:var(--muted);overflow-wrap:anywhere}
+.dir-majors span{display:inline-block;margin-right:14px;max-width:100%}
+.directory .empty{border:0}
+@media(max-width:760px){
+  .wrap{padding:0 12px}
+  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}
+  .row .grow,.field:has(#maj){grid-column:1/-1}
+  .row .field{gap:2px}.row label{font-size:12px}
+  .row select,.row input[type=search],.row .btn{height:38px;font-size:14px;padding:0 6px;width:100%}
+  #dis,#maj{max-width:100%}
+  .dir-head{padding:12px 12px 6px;gap:2px}
+  #dirTitle{font-size:17px}.dir-counts{gap:2px 10px;font-size:12px}.dir-counts b{font-size:17px;margin-right:2px}
+  #dirNote{padding:0 12px 10px;font-size:12px}
+  .dir-tools{padding:8px 12px;justify-content:space-between;gap:6px;font-size:13px}
+  .dir-tools .rbar{flex:1 0 100%;order:2}.dir-tools .rbar span{display:none}
+  .dir-group{display:block;padding:10px 12px}.dir-group h3{margin-bottom:4px}
+  .dir-schools{gap:2px 14px}.with-majors li{display:block}.dir-majors{display:block}
+  body.scoped .hints,body.scoped .ct-d{display:none}
+  body.scoped .ctab{padding:7px 4px;align-items:center;text-align:center}
+  body.scoped .ct-n{font-size:12px}body.scoped .ctabs{margin-top:10px}
+  body.scoped .notice{margin-top:10px}body.scoped .nfold-btn{padding:8px 12px;font-size:14px}
+  body.scoped header.top{padding:14px 0 64px}body.scoped header.top h1{font-size:18px}
+  body.scoped header.top p{font-size:12px}body.scoped header.top p:first-of-type{display:none}
+  body.scoped .directory{margin-top:10px}
+}
+#sch{min-width:0}
+.school-hint strong{color:var(--ink)}
+.school-hint p{margin:8px 0 14px;line-height:1.7}
+.school-hint .btn{height:auto;min-height:40px;padding:8px 12px;color:var(--focus);border-color:currentColor}
+/* 学科页同时保留院校查询和三级下拉。 */
+#moreFilters{display:none}
+.scoped #moreFilters{display:inline-block;color:var(--focus);font-size:14px}
+.scoped .row{display:grid;grid-template-columns:1.45fr 1fr 1.5fr 1.6fr auto auto;gap:10px}
+.scoped .row select{width:100%;max-width:100%!important}
+.scoped .row .field:nth-child(n+2):nth-child(-n+5){order:2}
+.scoped .row .grow{grid-column:span 3}
+.scoped .row:not(.expanded) .field:nth-child(n+2):nth-child(-n+5),.scoped .row:not(.expanded)+.hints{display:none}
+.scoped header.top{padding:18px 0 66px}
+.scoped header.top p:first-of-type{display:none}
+.scoped .nfold-btn{padding:9px 16px;font-size:14px}
+.scoped .notice,.scoped .ctabs,.scoped .directory{margin-top:12px}
+.scoped .dir-tools label{order:3;margin-left:auto}
+@media(max-width:920px){
+  .scoped .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}
+  .scoped .field:has(#sch),.scoped .field:has(#maj){grid-column:1/-1}
+  .scoped .row .btn{height:36px}
+  .scoped .row .field:nth-child(n+2):nth-child(-n+5){order:2}
+  .scoped .row .grow{grid-column:1/-1}
+  .scoped .dir-tools label{order:0}
+  .scoped .dir-tools .rbar{order:1;flex-basis:100%}
+}
+@media(max-width:760px){
+  body.scoped .row.expanded+.hints{display:flex}
+  body.scoped .dir-counts{display:grid;grid-template-columns:1fr 1.25fr;width:100%}
+  body.scoped .dir-counts span{white-space:nowrap}
+  body.scoped .dir-tools .chip{font-size:12px;padding:3px 7px}
+  body.scoped .ctab{min-width:0}
+  body.scoped .dir-group{padding:8px 12px}
+}
 </style>
 </head>
 <body>
@@ -251,19 +336,20 @@ select:disabled{opacity:.55}
       <div class="field"><label for="sch">按院校查询</label><input type="search" id="sch" list="schList" placeholder="输入学校名称或代码" autocomplete="off"><datalist id="schList"></datalist></div>
       <div class="field"><label for="field">查询范围</label>
         <select id="field">
-          <option value="all">综合（专业 / 方向 / 业务课）</option>
+          <option value="all">综合（院校、专业、方向、业务课）</option>
           <option value="major">专业名称或代码</option>
           <option value="dir">研究方向</option>
           <option value="c1">业务课一</option>
           <option value="c2">业务课二</option>
         </select></div>
       <div class="field grow"><label for="q">关键词（多个关键词用空格分隔，需同时满足）</label>
-        <input type="search" id="q" placeholder="例如：外国语言学、050211、数学二、日语口译" autocomplete="off"></div>
+        <input type="search" id="q" placeholder="例如：桂林电子科技大学、050211、数学二" autocomplete="off"></div>
       <div class="field"><label for="mode">学习方式</label><select id="mode"><option value="">全部</option></select></div>
       <div class="field"><label for="exam">考试方式</label><select id="exam"><option value="">全部</option></select></div>
       <div class="field"><label for="cat">学科门类</label><select id="cat"><option value="">全部门类</option></select></div>
       <div class="field"><label for="dis">一级学科</label><select id="dis" disabled><option value="">先选学科门类</option></select></div>
       <div class="field"><label for="maj">专业</label><select id="maj" disabled><option value="">先选学科门类</option></select></div>
+      <button type="button" class="btn" id="moreFilters" aria-expanded="false">更多筛选</button>
       <button type="button" class="btn" id="reset">清空条件</button>
     </div>
     <div class="hints"><span>试试：</span>
@@ -281,9 +367,25 @@ select:disabled{opacity:.55}
     <button type="button" class="ctab tc" id="tCut" data-t="cancel" aria-pressed="false"><span class="ct-t">今年取消</span><span class="ct-d">去年能考、今年不能考</span><span class="ct-n" id="tCutN"></span></button>
   </div>
   <p class="summary" id="summary" aria-live="polite"></p>
+  <div id="sortHome">
   <div class="rbar" role="group" aria-label="地区排序"><span>地区排序：</span><button type="button" class="chip rs" data-o="code" aria-pressed="true">按地区代码</button><button type="button" class="chip rs" data-o="n" aria-pressed="false">按可选专业数（多→少）</button></div>
-  <nav aria-label="按地区筛选"><ul class="regions" id="regions"></ul></nav>
-  <div id="results" tabindex="-1"></div>
+  </div>
+  <nav id="regionNav" aria-label="按地区筛选"><ul class="regions" id="regions"></ul></nav>
+  <div id="results" tabindex="-1">
+    <section id="directory" class="directory" aria-labelledby="dirTitle" hidden>
+      <div class="dir-head" aria-live="polite" aria-atomic="true">
+        <h2 id="dirTitle"></h2>
+        <div class="dir-counts" id="dirCounts"></div>
+      </div>
+      <p id="dirNote"></p>
+      <div class="dir-tools" id="dirTools">
+        <select id="dirRegion" aria-label="筛选地区"></select>
+        <label><input type="checkbox" id="showMajors">列出各校专业</label>
+      </div>
+      <div id="dirList"></div>
+    </section>
+    <div id="cards"></div>
+  </div>
 </main>
 <footer>本资料由煦和日语内部整理，仅供学生参考查询。实际报考请以各招生单位官方发布的招生目录为准。</footer>
 
@@ -318,7 +420,7 @@ select:disabled{opacity:.55}
   const raw = JSON.parse(document.getElementById('data').textContent);
   const S = raw.s, F = raw.r, NC = raw.n, C26 = raw.c || [], NC26 = raw.cn || raw.n;
   // 列索引：0招生单位 1所在地 2院系所 3专业 4学习方式 5研究方向 6政治 7外语 8业务课一 9业务课二 10考试方式
-  const FIELDS = { all: [3, 5, 8, 9], major: [3], dir: [5], c1: [8], c2: [9] };
+  const FIELDS = { all: [0, 3, 5, 8, 9], major: [3], dir: [5], c1: [8], c2: [9] };
 
   // 全角转半角、去括号和空白，让“数学二”“数学(二)”“302”都能命中“(302)数学（二）”
   const toHalf = s => s.replace(/[\uFF01-\uFF5E]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\u3000/g, ' ');
@@ -422,16 +524,23 @@ select:disabled{opacity:.55}
   // ---- 查询状态 ----
   let regionSel = null, rSort = 'code', basePred = () => true, pred = () => true, hlRe = null, hlCols = new Set(), filtered = false, cur = null;
 
+  const aliases = new Map([['桂电', '10595']]);
+  const tokens = text => toHalf(text).split(/[\s,;、]+/).map(norm).filter(Boolean);
+  function matchSchool(k, term, combined = false) {
+    // 综合查询中的短数字通常是科目或学科代码，不匹配院校代码片段。
+    if (combined && /^\d+$/.test(term)) return schools.get(k).code === term;
+    return NS[k].includes(term) || aliases.get(term) === schools.get(k).code;
+  }
   function buildQuery() {
-    const terms = toHalf(qEl.value).split(/[\s,;、]+/).map(norm).filter(Boolean);
+    const terms = tokens(qEl.value);
     const cols = FIELDS[fieldEl.value] || FIELDS.all;
     const modeIdx = modeEl.value ? S.indexOf(modeEl.value) : -1;
     const examIdx = examEl.value ? S.indexOf(examEl.value) : -1;
-    const sTerms = toHalf(schEl.value).split(/[\s,;、]+/).map(norm).filter(Boolean);
+    const sTerms = tokens(schEl.value);
     const catV = catEl.value, disV = disEl.value, majV = majEl.value;
     filtered = terms.length > 0 || sTerms.length > 0 || modeIdx >= 0 || examIdx >= 0 || !!catV || !!disV;
-    basePred = r => (!sTerms.length || sTerms.every(t => NS[r[0]].includes(t))) && (modeIdx < 0 || r[4] === modeIdx) && (examIdx < 0 || r[10] === examIdx) &&
-      terms.every(t => cols.some(c => NS[r[c]].includes(t)));
+    basePred = r => (!sTerms.length || sTerms.every(t => matchSchool(r[0], t))) && (modeIdx < 0 || r[4] === modeIdx) && (examIdx < 0 || r[10] === examIdx) &&
+      terms.every(t => cols.some(c => c === 0 ? matchSchool(r[0], t, true) : NS[r[c]].includes(t)));
     const pfx = majV || disV || catV;
     pred = pfx ? (r => mcode(r[3]).startsWith(pfx) && basePred(r)) : basePred;
     hlCols = new Set(terms.length ? cols : []);
@@ -460,11 +569,68 @@ select:disabled{opacity:.55}
     if (catEl.value) p.set('k', catEl.value);
     if (disEl.value) p.set('d', disEl.value);
     if (majEl.value) p.set('z', majEl.value);
+    if (catEl.value && $('showMajors').checked) p.set('view', 'majors');
     if (rSort !== 'code') p.set('o', rSort);
     if (tab !== 'all') p.set('c', tab);
     if (regionSel !== null) p.set('r', regionMap.get(regionSel).name);
     const h = p.toString();
     try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) { /* 部分浏览器的 file:// 环境不允许 */ }
+  }
+
+  const row = document.querySelector('#form .row');
+  let showFilters = false;
+  const sortBar = document.querySelector('.rbar');
+  function renderDirectory(groups, bySchool, regCount, rOrder, empty) {
+    const scope = majEl.value ? majName(majEl.value) : disEl.value ? disName(disEl.value) : CATN[catEl.value];
+    const title = {all:'可考院校', new:'新增可考专业的院校', cancel:'有专业取消的院校'}[tab];
+    $('dirTitle').textContent = '2027 · ' + scope + ' · ' + title;
+    $('dirNote').textContent = tab === 'cancel'
+      ? '以下院校有专业在 2026 年可考、2027 年目录中未查到，不代表整校取消。请以院校公告为准。'
+      : (tab === 'new' ? '下列院校至少有一个专业较 2026 年新增可考日语，并非整校新增。' : '每所院校至少有一个符合条件的招生方向可考 203 日语，不代表所有专业均可报考。');
+    const select = $('dirRegion');
+    select.replaceChildren(new Option('全部地区（' + bySchool.size + ' 所）', ''));
+    for (const g of rOrder) {
+      const c = regCount.get(g.key);
+      if (c) select.add(new Option(g.name + '（' + c.schools + ' 所）', g.key));
+    }
+    select.value = regionSel === null ? '' : String(regionSel);
+    const codes = new Set(), show = $('showMajors').checked;
+    let schoolCount = 0, directions = 0;
+    $('dirList').classList.toggle('with-majors', show);
+    $('dirList').innerHTML = groups.length ? groups.map(({g, ss}) => {
+      schoolCount += ss.length;
+      const items = ss.map(s => {
+        const rows = bySchool.get(s.key);
+        directions += rows.length;
+        const majors = majorsOf(rows);
+        for (const k of majors) codes.add(mcode(k));
+        const names = show ? '<span class="dir-majors">' + majors.sort((a,b) => cmp(mcode(a),mcode(b)))
+          .map(k => '<span>' + hl(mcode(k) + ' ' + split(S[k]).name, 3) + '</span>').join('') + '</span>' : '';
+        return `<li><button type="button" class="dir-school" data-k="${s.key}" aria-haspopup="dialog">${esc(s.name)}</button>${names}</li>`;
+      }).join('');
+      return `<section class="dir-group"><h3>${esc(g.name)}<small>${ss.length} 所</small></h3><ul class="dir-schools">${items}</ul></section>`;
+    }).join('') : empty;
+    $('dirCounts').innerHTML = [[schoolCount,'所院校'],[groups.length,'个地区'],[codes.size,'个专业代码'],[directions,'条招生方向']]
+      .map(([n,label]) => '<span><b>' + n.toLocaleString('zh-CN') + '</b>' + label + '</span>').join('');
+  }
+
+  // 未命中时只给出全校参考信息，不把别的门类混入当前结果或统计。
+  function schoolHint() {
+    const explicit = tokens(schEl.value);
+    const terms = explicit.length ? explicit : tokens(qEl.value);
+    if (!terms.length) return '';
+    const candidates = [...NOW.values()].filter(s => terms.every(t => matchSchool(s.key, t, !explicit.length)));
+    const school = candidates.find(s => terms.length === 1 && norm(s.name) === terms[0]) ||
+      (candidates.length === 1 && candidates[0]);
+    if (!school) return '';
+    const majors = majorsOf(school.recs);
+    const preview = majors.slice(0, 4).map(k => {
+      const { code, name } = split(S[k]);
+      return [CATN[code.slice(0, 2)], code, name].filter(Boolean).map(esc).join(' · ');
+    }).join('、');
+    return '<div class="school-hint"><strong>' + esc(school.name) + '（' + esc(school.code) + '）</strong>在当前筛选下没有结果。' +
+      '<p>2027 年该校可考 203 日语的专业：' + preview + (majors.length > 4 ? '等，共 ' + majors.length + ' 个专业' : '') + '。</p>' +
+      '<button type="button" class="btn" data-school-only="' + school.key + '">只保留院校，查看全部可考专业</button></div>';
   }
 
   function run() {
@@ -477,7 +643,7 @@ select:disabled{opacity:.55}
       counts[t] = { s: sc.size, m: mk.size };
       const b = $(T.id);
       b.setAttribute('aria-pressed', String(t === tab));
-      $(T.id + 'N').textContent = `${sc.size} 所院校 · ${mk.size} 个专业`;
+      $(T.id + 'N').textContent = catEl.value ? `${sc.size} 所院校` : `${sc.size} 所院校 · ${mk.size} 个专业`;
     }
 
     const T = TABS[tab], bySchool = new Map(), mk = new Set();
@@ -497,14 +663,14 @@ select:disabled{opacity:.55}
         const c = mcode(r[3]); if (!c.startsWith(catEl.value)) continue;
         const d = c.slice(0, 4);
         if (!dm.has(d)) dm.set(d, new Set());
-        dm.get(d).add(r[0] + '|' + r[3]);
+        dm.get(d).add(r[0]);
       }
-      let allN = 0; for (const v of dm.values()) allN += v.size;
+      const allN = new Set([...dm.values()].flatMap(v => [...v])).size;
       for (const o of disEl.options) {
         const d = o.value;
-        if (!d) { o.textContent = '全部一级学科（' + allN + ' 个专业）'; continue; }
+        if (!d) { o.textContent = '全部一级学科（' + allN + ' 所院校）'; continue; }
         const n = dm.has(d) ? dm.get(d).size : 0;
-        o.textContent = d + ' ' + disName(d) + (isPro(d) ? '（专硕）' : '') + '（' + n + ' 个专业）';
+        o.textContent = d + ' ' + disName(d) + (isPro(d) ? '（专硕）' : '') + '（' + n + ' 所院校）';
       }
     }
 
@@ -544,6 +710,17 @@ select:disabled{opacity:.55}
       }).join('');
 
     // 摘要
+    const scoped = !!catEl.value;
+    document.body.classList.toggle('scoped', scoped);
+    const hasExtra = !!(qEl.value.trim() || modeEl.value || examEl.value || fieldEl.value !== 'all');
+    if (!scoped) showFilters = hasExtra;
+    row.classList.toggle('expanded', showFilters);
+    $('moreFilters').textContent = showFilters ? '收起筛选' : (hasExtra ? '更多筛选 · 已选' : '更多筛选');
+    $('moreFilters').setAttribute('aria-expanded', String(showFilters));
+    $('directory').hidden = !scoped;
+    $('cards').hidden = $('summary').hidden = $('regionNav').hidden = scoped;
+    const sortHost = scoped ? $('dirTools') : $('sortHome');
+    if (sortBar.parentElement !== sortHost) sortHost.append(sortBar);
     const where0 = regionSel !== null ? `，当前只看 <strong>${esc(regionMap.get(regionSel).name)}</strong>` : '';
     const catTxt = majEl.value ? `，专业：<strong>${esc(majEl.value + ' ' + majName(majEl.value))}</strong>` : disEl.value ? `，学科：<strong>${esc(disEl.value + ' ' + disName(disEl.value))}</strong>` : catEl.value ? `，门类：<strong>${esc(catEl.value + ' ' + (CATN[catEl.value] || ''))}</strong>` : '';
     const where = catTxt + where0;
@@ -560,14 +737,22 @@ select:disabled{opacity:.55}
     // 结果（按地区分组）
     const list = rOrder.filter(g => regCount.has(g.key) && (regionSel === null || regionSel === g.key));
     const alt = Object.keys(TABS).filter(t => t !== tab && counts[t].m)
-      .map(t => `<button type="button" class="btn sw" data-t="${t}">看看${TABS[t].name}（${counts[t].m} 个专业）</button>`).join('');
-    $('results').innerHTML = list.length ? list.map(g => {
-      const c = regCount.get(g.key);
-      const ss = schoolList.filter(s => s.rKey === g.key && bySchool.has(s.key));
-      return `<section class="region" aria-labelledby="rg-${g.key}"><h2 id="rg-${g.key}">${esc(g.name)}<small>${c.schools} 所院校 · ${c.m.size} 个专业 · ${c.n} 条招生方向</small></h2>` +
-        `<div class="grid">${ss.map(s => card(s, bySchool.get(s.key))).join('')}</div></section>`;
-    }).join('') : `<div class="empty">${tab === 'all' ? '没有找到匹配的院校。可以换个关键词、减少关键词，或把“查询范围”改成“综合”。' : `当前条件下没有${TABS[tab].name}的专业。`}` +
+      .map(t => `<button type="button" class="btn sw" data-t="${t}">看看${TABS[t].name}（${counts[t].s} 所院校）</button>`).join('');
+    const groups = list.map(g => ({g, ss: schoolList.filter(s => s.rKey === g.key && bySchool.has(s.key))}));
+    const hint = groups.length ? '' : schoolHint();
+    const empty = `<div class="empty">${hint || (scoped ? '当前条件下没有匹配的院校，请尝试放宽筛选条件。' : tab === 'all' ? '没有找到匹配的院校。可以换个关键词、减少关键词，或把“查询范围”改成“综合”。' : `当前条件下没有${TABS[tab].name}的专业。`)}` +
       `${alt ? `<p class="alt">${alt}</p>` : ''}</div>`;
+    if (scoped) {
+      $('cards').replaceChildren();
+      renderDirectory(groups, bySchool, regCount, rOrder, empty);
+    } else {
+      $('dirList').replaceChildren();
+      $('cards').innerHTML = groups.length ? groups.map(({g, ss}) => {
+        const c = regCount.get(g.key);
+        return `<section class="region" aria-labelledby="rg-${g.key}"><h2 id="rg-${g.key}">${esc(g.name)}<small>${c.schools} 所院校 · ${c.m.size} 个专业 · ${c.n} 条招生方向</small></h2>` +
+          `<div class="grid">${ss.map(s => card(s, bySchool.get(s.key))).join('')}</div></section>`;
+      }).join('') : empty;
+    }
     syncHash();
   }
 
@@ -678,7 +863,7 @@ select:disabled{opacity:.55}
   let timer;
   qEl.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 160); });
   [fieldEl, modeEl, examEl].forEach(el => el.addEventListener('change', run));
-  catEl.addEventListener('change', () => { fillDis(); run(); });
+  catEl.addEventListener('change', () => { clearTimeout(timer); if (qEl.value.trim()) showFilters = true; fillDis(); run(); });
   disEl.addEventListener('change', () => { fillMaj(); run(); });
   majEl.addEventListener('change', run);
   document.querySelector('.rbar').addEventListener('click', e => {
@@ -688,10 +873,14 @@ select:disabled{opacity:.55}
   schEl.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 160); });
   schEl.addEventListener('change', run);
   $('form').addEventListener('submit', e => { e.preventDefault(); clearTimeout(timer); run(); });
-  $('reset').addEventListener('click', () => {
-    qEl.value = ''; schEl.value = ''; fieldEl.value = 'all'; modeEl.value = ''; examEl.value = ''; catEl.value = ''; fillDis(); regionSel = null; tab = 'all';
-    run(); qEl.focus();
-  });
+  $('moreFilters').addEventListener('click', () => { showFilters = !showFilters; run(); });
+  function resetQuery(schoolCode = '') {
+    clearTimeout(timer);
+    $('showMajors').checked = false;
+    qEl.value = ''; schEl.value = schoolCode; fieldEl.value = 'all'; modeEl.value = ''; examEl.value = ''; catEl.value = ''; fillDis(); regionSel = null; tab = 'all';
+    run(); (schoolCode ? schEl : qEl).focus();
+  }
+  $('reset').addEventListener('click', () => resetQuery());
   document.querySelector('.hints').addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
     fieldEl.value = b.dataset.f; qEl.value = b.dataset.q; run();
@@ -700,6 +889,11 @@ select:disabled{opacity:.55}
     const b = e.target.closest('.ctab'); if (!b || !TABS[b.dataset.t]) return;
     tab = b.dataset.t; run();
   });
+  $('dirRegion').addEventListener('change', e => {
+    regionSel = e.target.value === '' ? null : Number(e.target.value);
+    run();
+  });
+  $('showMajors').addEventListener('change', run);
   $('regions').addEventListener('click', e => {
     const b = e.target.closest('.rbtn'); if (!b || b.disabled) return;
     regionSel = b.dataset.r === '' ? null : Number(b.dataset.r);
@@ -708,9 +902,11 @@ select:disabled{opacity:.55}
     if (nb) nb.focus();
   });
   $('results').addEventListener('click', e => {
+    const only = e.target.closest('[data-school-only]');
+    if (only) { resetQuery(NOW.get(Number(only.dataset.schoolOnly)).code); return; }
     const sw = e.target.closest('.sw');
     if (sw && TABS[sw.dataset.t]) { tab = sw.dataset.t; run(); $(TABS[tab].id).focus(); return; }
-    const b = e.target.closest('.school'); if (b) openSchool(Number(b.dataset.k));
+    const b = e.target.closest('.school, .dir-school'); if (b) openSchool(Number(b.dataset.k));
   });
   $('dBody').addEventListener('click', e => {
     const b = e.target.closest('.jump'); if (!b) return;
@@ -733,6 +929,8 @@ select:disabled{opacity:.55}
   if (p.get('m')) modeEl.value = p.get('m');
   if (p.get('e')) examEl.value = p.get('e');
   if (p.get('k')) { catEl.value = p.get('k'); fillDis(p.get('d') || ''); fillMaj(p.get('z') || ''); }
+  $('showMajors').checked = p.get('view') === 'majors';
+  showFilters = !!(p.get('q') || p.get('m') || p.get('e') || p.get('f'));
   if (p.get('o') === 'n') rSort = 'n';
   if (p.get('c') && TABS[p.get('c')]) tab = p.get('c');
   if (p.get('r')) { const g = regions.find(x => x.name === p.get('r')); if (g) regionSel = g.key; }
@@ -806,7 +1004,7 @@ select:disabled{opacity:.55}
     if(dlg&&dlgBody){
       fill(dlgBody,buildNodes(d));
       curVer=hash(JSON.stringify(d));
-      if(d&&d.show!==false&&!popupTried&&getSeen()!==curVer&&typeof dlg.showModal==="function"){
+      if(d&&d.show!==false&&!document.getElementById("cat").value&&!popupTried&&getSeen()!==curVer&&typeof dlg.showModal==="function"){
         popupTried=true;try{dlg.showModal();}catch(e){}
       }
     }
